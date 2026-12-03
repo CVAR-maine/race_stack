@@ -15,7 +15,7 @@ EXIT_CODE=$?
 if [ $EXIT_CODE -eq 0 ]; then
     if [ "$CONTAINER_STATUS" == "running" ]; then
         echo "Container is already running."
-        docker compose -f "$COMPOSE_FILE" exec "$SERVICE_NAME" /bin/bash
+        docker compose -f "$COMPOSE_FILE" exec -e DISPLAY="$DISPLAY" "$SERVICE_NAME" /bin/bash
     elif [ "$CONTAINER_STATUS" == "exited" ]; then
         echo "Container is stopped. Restarting..."
         docker compose -f "$COMPOSE_FILE" start "$SERVICE_NAME"
