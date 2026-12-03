@@ -21,6 +21,7 @@ x-common-settings: &common-settings
   environment:
     - DISPLAY=${DISPLAY}
     - XAUTHORITY=/tmp/.Xauthority
+    - QT_X11_NO_MITSHM=1  # MIT-SHM doesn't work over SSH forwarding
     - USER=${USER}
     - USERNAME=${USER}
     - ROS_LOCALHOST_ONLY=0
